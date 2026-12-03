@@ -1,10 +1,51 @@
 {
   "profile": "the_ahmed__raza",
   "github": "https://github.com/AhmedRaza186/picthroughcode",
-  "keywords": ["link", "code"],
+  "keywords": [
+    "link",
+    "links",
+    "lnk",
+    "lynk",
+    "url",
+    "code",
+    "codes",
+    "kod",
+    "cod",
+    "source",
+    "sourcecode",
+    "repo",
+    "github",
+    "git",
+    "website",
+    "site",
+    "tool",
+    "app",
+    "dm",
+    "inbox",
+    "send",
+    "share",
+    "want",
+    "need",
+    "pls",
+    "plz",
+    "please",
+    "bhejo",
+    "bhej",
+    "chahiye",
+    "chaiye",
+    "dedo",
+    "लिंक",
+    "कोड",
+    "لنک",
+    "لنک دو",
+    "کوڈ",
+    "🔗"
+  ],
   "dmDefaultReel": "*",
   "reels": {
-    "*": { "link": "https://picthroughcode.vercel.app" }
+    "*": {
+      "link": "https://picthroughcode.vercel.app"
+    }
   },
   "messages": {
     "first": "Hey! I'm the PicThroughCode bot. Thanks for the comment. Tap below and I'll send you the link.",

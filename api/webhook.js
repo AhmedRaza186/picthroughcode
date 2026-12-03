@@ -62,9 +62,11 @@ function reelFor(mediaId) {
 function messagesFor(reel) {
   return { ...CFG.messages, ...((reel && reel.messages) || {}) };
 }
+// whole-word match; repeated letters are collapsed first so "linkkk", "codeee", "plzzz" still count
+const norm = (s) => String(s || '').toLowerCase().replace(/(.)\1+/gu, '$1');
 function matches(text, keywords) {
-  const t = String(text || '').toLowerCase();
-  return (keywords || []).some((k) => new RegExp(`(^|[^a-z0-9])${k.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^a-z0-9]|$)`).test(t));
+  const t = norm(text);
+  return (keywords || []).some((k) => new RegExp(`(^|[^a-z0-9])${norm(k).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^a-z0-9]|$)`, 'u').test(t));
 }
 
 async function onComment(v) {
