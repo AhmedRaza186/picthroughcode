@@ -1,7 +1,7 @@
 {
   "profile": "the_ahmed__raza",
   "github": "https://github.com/AhmedRaza186/picthroughcode",
-  "keywords": ["link"],
+  "keywords": ["link", "code"],
   "dmDefaultReel": "*",
   "reels": {
     "*": { "link": "https://picthroughcode.vercel.app" }
