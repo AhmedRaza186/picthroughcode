@@ -106,7 +106,8 @@ async function onPostback(senderId, payload) {
 }
 
 // Backfill: keyword comments that arrived before the bot (or a keyword) existed never got a DM.
-// GET /api/webhook?backfill=1&key=<ADMIN_KEY>[&user=<username>][&send=1]  (dry run unless send=1)
+// GET /api/webhook?backfill=1&key=<ADMIN_KEY>[&user=<username>][&all=1][&send=1]  (dry run unless send=1;
+// all=1 also lists non-keyword comments for debugging, but only keyword comments are ever sent)
 // Only comments with no reply from our account yet; Instagram allows private replies for 7 days.
 function adminOk(key) {
   const want = process.env.ADMIN_KEY;
@@ -127,10 +128,12 @@ async function backfill(q) {
       if ((x.from && x.from.id) === e.igId) continue;
       if (user && who.toLowerCase() !== user) continue;
       const reel = reelFor(m.id);
-      if (!reel || !matches(x.text, reel.keywords || CFG.keywords)) continue;
+      const hit = !!reel && matches(x.text, reel.keywords || CFG.keywords);
+      if (!hit && q.get('all') !== '1') continue;
       const replied = ((x.replies && x.replies.data) || []).some((r) => r.from && r.from.id === e.igId);
-      const row = { media: m.id, comment: x.id, user: who, at: x.timestamp, replied };
-      if (!replied && q.get('send') === '1') {
+      const row = { media: m.id, comment: x.id, user: who, at: x.timestamp, replied, match: hit };
+      if (q.get('all') === '1') row.text = String(x.text || '').slice(0, 60);
+      if (hit && !replied && q.get('send') === '1') {
         await onComment({ id: x.id, text: x.text, media: { id: m.id }, from: x.from });
         row.sent = true;
       }
