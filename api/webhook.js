@@ -123,6 +123,11 @@ module.exports = async (req, res) => {
   try { body = JSON.parse(raw.toString('utf8')); } catch (err) { return res.status(400).send('bad json'); }
 
   const jobs = [];
+  // event kinds only (no text, no tokens) so the Vercel logs show what Meta delivered
+  console.log('webhook', body.object, (body.entry || []).map((en) => [
+    ...(en.changes || []).map((c) => c.field),
+    ...(en.messaging || []).map((m) => (m.postback ? 'postback' : m.message && m.message.is_echo ? 'echo' : 'message')),
+  ].join(',')).join(' | '));
   for (const entry of body.entry || []) {
     for (const ch of entry.changes || []) {
       if (ch.field === 'comments' && ch.value) jobs.push(onComment(ch.value));
