@@ -1,0 +1,23 @@
+{
+  "profile": "the_ahmed__raza",
+  "github": "https://github.com/AhmedRaza186/picthroughcode",
+  "keywords": ["link"],
+  "dmDefaultReel": "*",
+  "reels": {
+    "*": { "link": "https://picthroughcode.vercel.app" }
+  },
+  "messages": {
+    "first": "Hey! I'm the PicThroughCode bot. Thanks for the comment. Tap below and I'll send you the link.",
+    "firstButton": "Get me the link",
+    "publicReply": "Sent! Check your DMs 📩",
+    "followFirst": "Almost there! Follow @{profile} first, then tap \"I followed\" below.",
+    "stillNotFollowing": "I can't see the follow yet. Follow @{profile}, then tap \"I followed\" again.",
+    "followButton": "Let me follow",
+    "followedButton": "I followed",
+    "link": "Here you go, @{username}! PicThroughCode turns your photo into a living ASCII portrait. Free, no AI, runs in your browser.",
+    "linkButton": "Open PicThroughCode",
+    "star": "If you like it, a ⭐ on GitHub really helps. It's open source.",
+    "starButton": "Star on GitHub",
+    "lookupFailed": "Reply \"link\" here and I'll check and send it right away."
+  }
+}

@@ -18,4 +18,5 @@ fs.rmSync('public', { recursive: true, force: true });
 fs.mkdirSync(path.join('public', 'assets'), { recursive: true });
 const html = fs.readFileSync('index.html', 'utf8').replace(FALLBACK, src);
 fs.writeFileSync(path.join('public', 'index.html'), html);
+fs.copyFileSync('privacy.html', path.join('public', 'privacy.html'));
 for (const f of fs.readdirSync('assets')) fs.copyFileSync(path.join('assets', f), path.join('public', 'assets', f));

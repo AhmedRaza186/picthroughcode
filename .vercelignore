@@ -5,3 +5,7 @@
 !assets
 !assets/default-song.mp3
 !assets/og.jpg
+!privacy.html
+!automation.json
+!api
+!api/webhook.js
