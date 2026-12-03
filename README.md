@@ -4,7 +4,7 @@
 
 **Live:** https://picthroughcode.vercel.app
 
-![PicThroughCode preview](assets/og.png)
+![PicThroughCode preview](assets/og.jpg)
 
 - **Free, no AI, no server.** Everything runs in the browser and the photo never leaves the device.
 - **Living portrait.** Particles assemble into a coloured ASCII image. Mark the eyes and chin to make it blink and follow the cursor. Moving the cursor pushes the characters, and clicking sends a light ripple.
