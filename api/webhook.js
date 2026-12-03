@@ -105,9 +105,49 @@ async function onPostback(senderId, payload) {
   ]));
 }
 
+// Backfill: keyword comments that arrived before the bot (or a keyword) existed never got a DM.
+// GET /api/webhook?backfill=1&key=<ADMIN_KEY>[&user=<username>][&send=1]  (dry run unless send=1)
+// Only comments with no reply from our account yet; Instagram allows private replies for 7 days.
+function adminOk(key) {
+  const want = process.env.ADMIN_KEY;
+  if (!want || !key) return false;
+  const a = Buffer.from(String(key)), b = Buffer.from(want);
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+async function backfill(q) {
+  const e = env();
+  const user = (q.get('user') || '').toLowerCase().replace(/^@/, '');
+  const media = await graph('GET', `${e.igId}/media?fields=id,timestamp&limit=10`);
+  if (!media.ok) return { error: 'media lookup failed' };
+  const out = [];
+  for (const m of media.data.data || []) {
+    const c = await graph('GET', `${m.id}/comments?fields=id,text,username,timestamp,from,replies{from}&limit=100`);
+    for (const x of (c.data && c.data.data) || []) {
+      const who = x.username || (x.from && x.from.username) || '';
+      if ((x.from && x.from.id) === e.igId) continue;
+      if (user && who.toLowerCase() !== user) continue;
+      const reel = reelFor(m.id);
+      if (!reel || !matches(x.text, reel.keywords || CFG.keywords)) continue;
+      const replied = ((x.replies && x.replies.data) || []).some((r) => r.from && r.from.id === e.igId);
+      const row = { media: m.id, comment: x.id, user: who, at: x.timestamp, replied };
+      if (!replied && q.get('send') === '1') {
+        await onComment({ id: x.id, text: x.text, media: { id: m.id }, from: x.from });
+        row.sent = true;
+      }
+      out.push(row);
+    }
+  }
+  return { comments: out };
+}
+
 module.exports = async (req, res) => {
   const e = env();
   if (req.method === 'GET') {
+    const bq = new URL(req.url, 'http://localhost').searchParams;
+    if (bq.get('backfill') === '1') {
+      if (!adminOk(bq.get('key'))) return res.status(403).send('forbidden');
+      return res.status(200).json(await backfill(bq));
+    }
     // one-time webhook verification from the Meta dashboard
     const q = new URL(req.url, 'http://localhost').searchParams;
     if (q.get('hub.mode') === 'subscribe' && e.verify && q.get('hub.verify_token') === e.verify) {
