@@ -5,7 +5,7 @@
 // no: "follow first" with [Let me follow] [I followed]; "I followed" re-checks, so it can't be faked.
 //
 // Env (Vercel project settings): IG_ACCESS_TOKEN, IG_USER_ID, APP_SECRET, VERIFY_TOKEN,
-// optional GRAPH_HOST (default graph.facebook.com), GRAPH_VERSION (default v27.0).
+// optional GRAPH_HOST (picked from the token type when unset), GRAPH_VERSION (default v27.0).
 // Reels, keywords and message texts live in automation.json ("*" = any reel).
 const crypto = require('crypto');
 const CFG = require('../automation.json');
@@ -15,7 +15,8 @@ const env = () => ({
   igId: process.env.IG_USER_ID,
   secret: process.env.APP_SECRET,
   verify: process.env.VERIFY_TOKEN,
-  host: process.env.GRAPH_HOST || 'graph.facebook.com',
+  // Instagram-login tokens ("IG…") live on graph.instagram.com, Facebook/system-user tokens on graph.facebook.com
+  host: process.env.GRAPH_HOST || (/^IG/.test(process.env.IG_ACCESS_TOKEN || '') ? 'graph.instagram.com' : 'graph.facebook.com'),
   ver: process.env.GRAPH_VERSION || 'v27.0',
 });
 
