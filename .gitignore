@@ -1,0 +1,13 @@
+# Vercel CLI link + build output
+.vercel
+public/
+node_modules/
+
+# local editor / agent settings
+.claude/
+
+# media that must not be published in the repo
+# (the default song is copyrighted and is deployed separately via the Vercel CLI)
+*.mp3
+*.wav
+*.mp4
