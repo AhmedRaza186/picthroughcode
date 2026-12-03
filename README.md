@@ -23,10 +23,19 @@ The whole site is one `index.html` on purpose. The exported portrait reuses the 
 
 ## Run locally
 
+Everything runs in the browser, so you only need a static file server. Opening `index.html` directly (`file://`) blocks `fetch()`, which means the default reel song can't load.
+
 ```bash
+# Node (recommended)
+npx serve
+# open the URL it prints (usually http://localhost:3000)
+
+# or Python
 python -m http.server 8000
 # open http://localhost:8000
 ```
+
+In VS Code, the Live Server extension works too.
 
 ## Deploy
 
