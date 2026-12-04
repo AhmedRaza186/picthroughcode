@@ -70,6 +70,10 @@ await test('DM refused (message requests off) -> public reply asks them to DM "l
   const r = calls.find((c) => c.path === 'c1/replies');
   assert.match(r.body.message, /message requests are off/);
 });
+await test('DMs only react to "link"/"code", not the broad comment words', async () => {
+  await call('POST', { body: dm('please send me your number') });
+  assert.equal(calls.length, 0);
+});
 await test('comment without the keyword is ignored ("linked" does not count)', async () => {
   await call('POST', { body: comment('nice work, linked it to my friend') });
   assert.equal(calls.length, 0);

@@ -184,7 +184,7 @@ module.exports = async (req, res) => {
       if (!sid || sid === e.igId || (m.message && m.message.is_echo)) continue;
       if (m.postback && m.postback.payload) jobs.push(onPostback(sid, m.postback.payload));
       else if (m.message && m.message.quick_reply) jobs.push(onPostback(sid, m.message.quick_reply.payload));
-      else if (m.message && matches(m.message.text, CFG.keywords)) jobs.push(onPostback(sid, `LINK|${CFG.dmDefaultReel || '*'}`));
+      else if (m.message && matches(m.message.text, CFG.dmKeywords || CFG.keywords)) jobs.push(onPostback(sid, `LINK|${CFG.dmDefaultReel || '*'}`));
     }
   }
   const results = await Promise.allSettled(jobs);
