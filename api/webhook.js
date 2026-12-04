@@ -78,8 +78,10 @@ async function onComment(v) {
   if (!matches(v.text, reel.keywords || CFG.keywords)) return;
   const M = messagesFor(reel);
   const vars = { profile: CFG.profile };
-  await send({ comment_id: v.id }, buttons(fill(M.first, vars), [postback(M.firstButton, `LINK|${mediaId || '*'}`)]));
-  if (M.publicReply) await graph('POST', `${v.id}/replies`, { message: fill(M.publicReply, vars) });
+  const dm = await send({ comment_id: v.id }, buttons(fill(M.first, vars), [postback(M.firstButton, `LINK|${mediaId || '*'}`)]));
+  // DM refused (usually: their message requests are closed) -> ask them to message us; a chat they start always works
+  const reply = dm.ok ? M.publicReply : M.dmFailedReply;
+  if (reply) await graph('POST', `${v.id}/replies`, { message: fill(reply, vars) });
 }
 
 async function onPostback(senderId, payload) {

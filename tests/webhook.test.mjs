@@ -61,6 +61,15 @@ await test('comment "LINK pls" -> private reply with a Get-the-link button + pub
   assert.equal(m.path, '1789/messages'); assert.equal(m.auth, 'Bearer test-token');
   assert.ok(calls.some((c) => c.path === 'c1/replies'));
 });
+await test('DM refused (message requests off) -> public reply asks them to DM "link"', async () => {
+  const real = globalThis.fetch;
+  globalThis.fetch = async (url, opts) => (new URL(url).pathname.endsWith('/messages')
+    ? (calls.push({ method: 'POST', path: 'x/messages' }), new Response(JSON.stringify({ error: { message: 'not allowed' } }), { status: 400 }))
+    : real(url, opts));
+  try { await call('POST', { body: comment('code') }); } finally { globalThis.fetch = real; }
+  const r = calls.find((c) => c.path === 'c1/replies');
+  assert.match(r.body.message, /message requests are off/);
+});
 await test('comment without the keyword is ignored ("linked" does not count)', async () => {
   await call('POST', { body: comment('nice work, linked it to my friend') });
   assert.equal(calls.length, 0);
