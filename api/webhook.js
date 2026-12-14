@@ -98,7 +98,9 @@ async function onPostback(senderId, payload) {
     return;
   }
   if (profile.data.is_user_follow_business === true) {
-    await send({ id: senderId }, buttons(fill(M.link, vars), [webUrl(M.linkButton, reel.link)]));
+    const linkBtns = [webUrl(M.linkButton, reel.link)];
+    if (CFG.support && M.supportButton) linkBtns.push(webUrl(M.supportButton, CFG.support));
+    await send({ id: senderId }, buttons(fill(M.link, vars), linkBtns));
     if (M.star && CFG.github) await send({ id: senderId }, buttons(fill(M.star, vars), [webUrl(M.starButton, CFG.github)]));
     return;
   }

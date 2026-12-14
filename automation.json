@@ -1,6 +1,7 @@
 {
   "profile": "the_ahmed__raza",
   "github": "https://github.com/AhmedRaza186/picthroughcode",
+  "support": "https://razamun.gumroad.com/l/support",
   "keywords": [
     "link",
     "links",
@@ -62,6 +63,7 @@
     "followedButton": "I followed",
     "link": "Here you go, @{username}! PicThroughCode turns your photo into a living ASCII portrait. Free, no AI, runs in your browser.",
     "linkButton": "Open PicThroughCode",
+    "supportButton": "☕ Buy me a coffee",
     "star": "If you like it, a ⭐ on GitHub really helps. It's open source.",
     "starButton": "Star on GitHub",
     "lookupFailed": "Reply \"link\" or \"code\" here and I'll check and send it right away."

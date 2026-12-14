@@ -101,6 +101,7 @@ await test('tap "I followed" when following -> link + GitHub star message', asyn
   const s = sent();
   assert.equal(s.length, 2);
   assert.equal(btns(s[0])[0].url, 'https://picthroughcode.vercel.app');
+  assert.equal(btns(s[0])[1].url, 'https://razamun.gumroad.com/l/support');
   assert.match(s[0].body.message.attachment.payload.text, /@sara/);
   assert.equal(btns(s[1])[0].url, 'https://github.com/AhmedRaza186/picthroughcode');
 });

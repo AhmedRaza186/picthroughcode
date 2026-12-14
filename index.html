@@ -49,6 +49,20 @@
   .hright { display: flex; align-items: center; gap: 10px; min-width: 0; }
   .coffee { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 99px; background: #ffdd00; color: #0d0d0d; text-decoration: none; white-space: nowrap; transition: transform .15s, box-shadow .15s; }
   .coffee:hover { transform: translateY(-1px); box-shadow: 0 4px 18px rgba(255,221,0,.25); }
+  .coffee { border: 0; cursor: pointer; }
+  #support { border: 1px solid var(--line2); border-radius: 16px; background: #0d1018; color: var(--text); padding: 0; width: min(380px, calc(100vw - 32px)); }
+  #support::backdrop { background: rgba(3,4,8,.7); backdrop-filter: blur(3px); }
+  #support .in { padding: 22px; display: grid; gap: 12px; }
+  #support h4 { margin: 0; font-size: 17px; }
+  #support p { margin: 0; color: var(--mute); font-size: 13px; line-height: 1.5; }
+  #support .opt { display: grid; gap: 4px; padding: 14px; border: 1px solid var(--line2); border-radius: 12px; background: #121621; color: var(--text); text-decoration: none; }
+  #support .opt:hover { border-color: var(--acc); }
+  #support .opt b { font-size: 14px; }
+  #support .opt span { color: var(--mute); font-size: 12px; }
+  #support .num { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-family: var(--mono); font-size: 16px; color: var(--acc); }
+  #support .num button { font: 600 12px var(--mono); padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line2); background: #0d1018; color: var(--text); cursor: pointer; }
+  #support .num span { color: var(--acc); font-size: 17px; font-weight: 700; letter-spacing: .02em; }
+  #support .x { justify-self: end; background: none; border: 0; color: var(--mute); cursor: pointer; font-size: 13px; }
 
   .app { display: grid; grid-template-columns: 340px 1fr; height: calc(100vh - 60px); }
   .panel { overflow-y: auto; border-right: 1px solid var(--line); padding: 18px 18px 28px; background: var(--panel); }
@@ -198,9 +212,38 @@
   <div class="logo">Pic<b>Through</b>Code<span class="cursor"></span></div>
   <div class="hright">
     <div class="badges"><span><em>●</em> 100% free</span><span>no AI</span><span>photo never leaves your device</span></div>
-    <a class="coffee" href="https://razamun.gumroad.com/l/support" target="_blank" rel="noopener" title="Keep PicThroughCode free">☕ Buy me a coffee</a>
+    <button class="coffee" type="button" id="coffeeBtn" title="Keep PicThroughCode free">☕ Buy me a coffee</button>
   </div>
 </header>
+
+<dialog id="support" aria-labelledby="supTitle">
+  <div class="in">
+    <h4 id="supTitle">☕ Keep PicThroughCode free</h4>
+    <p>No ads, no AI, no sign-up. If it made you smile, a coffee helps me build the next one.</p>
+    <a class="opt" href="https://razamun.gumroad.com/l/support" target="_blank" rel="noopener">
+      <b>Card · worldwide</b><span>Pay what you want via Gumroad ($3+)</span>
+    </a>
+    <div class="opt">
+      <b>JazzCash · Pakistan</b><span>Send any amount, no fees</span>
+      <div class="num"><span id="jcNum">0332 0397145</span><button type="button" id="jcCopy">Copy</button></div>
+    </div>
+    <button class="x" type="button" id="supClose">Close</button>
+  </div>
+</dialog>
+<script>
+(() => {
+  const d = document.getElementById('support');
+  document.getElementById('coffeeBtn').onclick = () => d.showModal();
+  document.getElementById('supClose').onclick = () => d.close();
+  d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+  const b = document.getElementById('jcCopy');
+  b.onclick = async () => {
+    try { await navigator.clipboard.writeText('03320397145'); b.textContent = 'Copied'; }
+    catch (e) { b.textContent = 'Copy failed'; }
+    setTimeout(() => (b.textContent = 'Copy'), 1500);
+  };
+})();
+</script>
 
 <main class="app">
   <aside class="panel">
