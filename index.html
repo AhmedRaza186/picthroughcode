@@ -46,6 +46,9 @@
   .badges { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
   .badges span { font-family: var(--mono); font-size: 11px; padding: 4px 9px; border: 1px solid var(--line2); border-radius: 99px; color: var(--mute); white-space: nowrap; }
   .badges span em { font-style: normal; color: var(--acc); }
+  .hright { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .coffee { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 99px; background: #ffdd00; color: #0d0d0d; text-decoration: none; white-space: nowrap; transition: transform .15s, box-shadow .15s; }
+  .coffee:hover { transform: translateY(-1px); box-shadow: 0 4px 18px rgba(255,221,0,.25); }
 
   .app { display: grid; grid-template-columns: 340px 1fr; height: calc(100vh - 60px); }
   .panel { overflow-y: auto; border-right: 1px solid var(--line); padding: 18px 18px 28px; background: var(--panel); }
@@ -193,7 +196,10 @@
 
 <header>
   <div class="logo">Pic<b>Through</b>Code<span class="cursor"></span></div>
-  <div class="badges"><span><em>●</em> 100% free</span><span>no AI</span><span>photo never leaves your device</span></div>
+  <div class="hright">
+    <div class="badges"><span><em>●</em> 100% free</span><span>no AI</span><span>photo never leaves your device</span></div>
+    <a class="coffee" href="https://razamun.gumroad.com/l/support" target="_blank" rel="noopener" title="Keep PicThroughCode free">☕ Buy me a coffee</a>
+  </div>
 </header>
 
 <main class="app">

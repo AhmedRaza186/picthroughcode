@@ -4,6 +4,8 @@
 
 **Live:** https://picthroughcode.vercel.app
 
+**Like it?** [☕ Buy me a coffee](https://razamun.gumroad.com/l/support) · pay what you want, it keeps the tool free.
+
 ![PicThroughCode preview](assets/og.jpg)
 
 - **Free, no AI, no server.** Everything runs in the browser and the photo never leaves the device.
